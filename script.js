@@ -454,19 +454,18 @@ function initMobileNav() {
 function initContactActions() {
   const toast = document.getElementById('toast');
 
+  // Booking form: sends in the background through FormSubmit (formsubmit.co),
+  // which emails each request to George. If it fails, the visitor gets a
+  // ready-made email link instead so no request is lost.
+  const BOOK_ENDPOINT = 'https://formsubmit.co/ajax/georgemoussa19197@gmail.com';
   const bookForm = document.getElementById('book');
   if (bookForm) {
-    bookForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const f = bookForm.elements;
-      const err = document.getElementById('book-error');
-      const missing = ['name', 'email', 'need'].filter(n => !f[n].value.trim());
-      if (missing.length) {
-        err.textContent = 'Please add your name, email and what you need help with.';
-        f[missing[0]].focus();
-        return;
-      }
-      err.textContent = '';
+    const f = bookForm.elements;
+    const err = document.getElementById('book-error');
+    const btn = bookForm.querySelector('button[type="submit"]');
+    const btnLabel = btn.querySelector('span');
+
+    const mailtoLink = () => {
       const body = [
         'Hi George,', '',
         "I'd like to book a free consultation.", '',
@@ -477,10 +476,60 @@ function initContactActions() {
         'What I need help with:',
         f.need.value.trim()
       ].join('\n');
-      const subject = 'Free consultation request' + (f.business.value.trim() ? ' - ' + f.business.value.trim() : '');
-      window.location.href = 'mailto:georgemoussa19197@gmail.com?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      showToast('Opening your email app…');
+      return 'mailto:georgemoussa19197@gmail.com?subject=' +
+        encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent(body);
+    };
+
+    bookForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const missing = ['name', 'email', 'need'].filter(n => !f[n].value.trim());
+      if (missing.length) {
+        err.textContent = 'Please add your name, email and what you need help with.';
+        f[missing[0]].focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) {
+        err.textContent = 'Please check your email address.';
+        f.email.focus();
+        return;
+      }
+      if (f._honey && f._honey.value) return; // bot filled the hidden field
+
+      err.textContent = '';
+      btn.disabled = true;
+      btnLabel.textContent = 'Sending…';
+
+      const business = f.business.value.trim();
+      const payload = {
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        business: business || '-',
+        preferred_start: f.start.value,
+        message: f.need.value.trim(),
+        _subject: 'Free consultation request' + (business ? ' - ' + business : ''),
+        _replyto: f.email.value.trim(),
+        _template: 'table'
+      };
+
+      try {
+        const res = await fetch(BOOK_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Send failed');
+
+        bookForm.innerHTML = `
+          <div class="book-done" role="status">
+            <h3 class="book-title">Thanks, ${payload.name.split(' ')[0].replace(/[<>&"]/g, '')}. Your request is in.</h3>
+            <p class="book-note">I've got your details and I'll reply to ${payload.email.replace(/[<>&"]/g, '')} when I'm back in early 2027. You're in line for a free consultation.</p>
+          </div>`;
+      } catch (ex) {
+        btn.disabled = false;
+        btnLabel.textContent = 'Book my free consultation';
+        err.innerHTML = 'Sorry, that didn\'t send. <a href="' + mailtoLink() + '">Send it by email instead</a> and your details will be filled in.';
+      }
     });
   }
 

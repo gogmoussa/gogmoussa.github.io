@@ -1066,7 +1066,7 @@
 
           <form class="book-form" id="book" novalidate aria-labelledby="book-title">
             <h3 class="book-title" id="book-title">Book a free consultation</h3>
-            <p class="book-note">Free for my first few clients. Fill this in and your email app opens with everything ready to send.</p>
+            <p class="book-note">Free for my first few clients. Fill this in and it comes straight to me.</p>
             <div class="book-grid">
               <label class="book-field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
               <label class="book-field"><span>Your email</span><input type="email" name="email" autocomplete="email" required></label>
@@ -1081,6 +1081,7 @@
               </label>
               <label class="book-field book-field-wide"><span>What do you need help with?</span><textarea name="need" rows="4" required placeholder="A few lines is plenty: what's slowing you down, or what you want built or fixed."></textarea></label>
             </div>
+            <input type="text" name="_honey" class="book-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="book-error" id="book-error" role="alert"></p>
             <button type="submit" class="btn btn-primary"><span>Book my free consultation</span></button>
           </form>
