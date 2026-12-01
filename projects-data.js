@@ -4,8 +4,8 @@
 const projectsData = [
   {
     id: "enterprise-cicd-modernization",
-    title: "Enterprise Service Modernization & CI/CD Pipeline",
-    badge: "Enterprise Production · Banking",
+    title: "Safer, Faster Releases for a Bank",
+    badge: "Banking · Releases",
     category: "systems",
     tagline: "8 Banking Services Moved to Automatic, Zero-Downtime Releases",
     shortDescription: "The bank needed a safer, faster way to ship updates. I moved 8 of its services onto the bank's automated release pipeline and wrote the runbooks, so the team could release new features without taking anything offline.",
@@ -24,8 +24,8 @@ const projectsData = [
   },
   {
     id: "deterministic-data-automation",
-    title: "Deterministic XML Automation & Data Validation Pipeline",
-    badge: "Production Automation · Reliability",
+    title: "An Hour of Data Entry, Automated",
+    badge: "Banking · Automation",
     category: "data",
     tagline: "A 60-Minute Manual Data Entry Job, Now Done in Seconds Without Mistakes",
     shortDescription: "A routine job meant an hour of checking and entering data from complex files by hand, and small copy-paste mistakes caused problems later. I wrote a Python tool that checks and enters the data in seconds.",
@@ -33,7 +33,7 @@ const projectsData = [
     tech: ["Python", "XML/XSD Schema Validation", "Data Pipelines", "Automated Testing", "Systems Automation"],
     github: null,
     liveDemo: null,
-    metrics: "60m ➔ Seconds · No Manual Errors · Fully Automated",
+    metrics: "60 min ➔ Seconds · No Copy-Paste Mistakes",
     highlights: [
       "A 60-minute manual job now takes seconds",
       "Every file is checked against the rules before it's entered, so copy-paste mistakes stopped",
