@@ -7,18 +7,18 @@ const projectsData = [
     title: "Enterprise Service Modernization & CI/CD Pipeline",
     badge: "Enterprise Production · Banking",
     category: "systems",
-    tagline: "Zero-Downtime Modernization of 8 Banking Services",
-    shortDescription: "Architected and executed end-to-end modernization and pipeline migration for 8 banking services onto the bank's enterprise CI/CD platform, establishing automated CI/CD and zero-downtime release runbooks.",
+    tagline: "8 Banking Services Moved to Automatic, Zero-Downtime Releases",
+    shortDescription: "The bank needed a safer, faster way to ship updates. I moved 8 of its services onto the bank's automated release pipeline and wrote the runbooks, so the team could release new features without taking anything offline.",
     fullDescription: "At enterprise banking scale, deploying updates to services serving thousands of users requires rigorous orchestration. George led the migration of 8 standalone services onto the bank's enterprise CI/CD platform. The project encompassed requirements engineering, technical design, containerized deployment orchestration, test automation, and authoring comprehensive operational runbooks. Crucially, it required aligning technical and business roadmaps across several business and engineering teams, delivering 4 end-to-end migrations with zero-downtime releases.",
     tech: ["Java", "Spring Boot", "Enterprise CI/CD", "CI/CD Pipelines", "Docker", "REST APIs", "Runbooks"],
     github: null,
     liveDemo: null,
     metrics: "8 Services · 4 Migrations · Zero-Downtime Releases",
     highlights: [
-      "Led migration of 8 critical microservices to the enterprise CI/CD pipeline",
-      "Delivered 4 end-to-end releases supporting ~25 customer-facing features",
-      "Authored comprehensive architectural runbooks and zero-downtime deployment guides",
-      "Aligned technical execution across business and engineering teams"
+      "Releases for 8 services went from hand-run steps to an automated pipeline",
+      "Customers kept working through every release, with zero downtime",
+      "4 migrations delivered end to end, shipping ~25 features to thousands of users",
+      "Step-by-step runbooks and hands-on support so the team could release with confidence"
     ],
     architecture: "Legacy Monolith Service ──> Dockerized Microservice ──> Enterprise CI/CD Automated Test Suite ──> Blue/Green Zero-Downtime Deployment"
   },
@@ -28,17 +28,17 @@ const projectsData = [
     badge: "Production Automation · Reliability",
     category: "data",
     tagline: "A 60-Minute Manual Data Entry Job, Now Done in Seconds Without Mistakes",
-    shortDescription: "Engineered a resilient Python automated validation engine to parse, sanitize, and verify complex XML banking payloads, replacing an error-prone 60-minute manual workflow with instant, deterministic execution.",
+    shortDescription: "A routine job meant an hour of checking and entering data from complex files by hand, and small copy-paste mistakes caused problems later. I wrote a Python tool that checks and enters the data in seconds.",
     fullDescription: "Critical financial transactions frequently involve high-variance, multi-nested XML data structures where human copy-paste errors can trigger cascading validation failures. George architected a custom Python data automation pipeline that ingests, parses, structurally audits, and verifies complex XML documents in seconds. By enforcing schema validation, data sanitation, and automated regression checks, the pipeline removed the bottleneck and eliminated manual entry errors.",
     tech: ["Python", "XML/XSD Schema Validation", "Data Pipelines", "Automated Testing", "Systems Automation"],
     github: null,
     liveDemo: null,
     metrics: "60m ➔ Seconds · No Manual Errors · Fully Automated",
     highlights: [
-      "Replaced a 60-minute error-prone manual validation process with instant automation",
-      "Enforced strict schema verification, data sanitation, and error boundary isolation",
-      "Eliminated human data discrepancies across complex multi-branch banking payloads",
-      "Designed with idempotent execution and detailed audit logging for compliance"
+      "A 60-minute manual job now takes seconds",
+      "Every file is checked against the rules before it's entered, so copy-paste mistakes stopped",
+      "Safe to run again, and it logs every step for audits",
+      "The same approach fits any business stuck doing repetitive data entry"
     ],
     architecture: "Raw XML Payload ──> Schema Validation (XSD) ──> Python Sanitization Engine ──> Idempotent Production Ingestion"
   },
@@ -73,7 +73,7 @@ const projectsData = [
     tech: ["TypeScript", "ts-morph (AST)", "LLMs", "Node.js", "Data Flow Viz"],
     github: "https://github.com/gogmoussa/documind",
     liveDemo: null,
-    metrics: "2 GitHub Stars · AST-Native · Zero-Stale Docs",
+    metrics: "AST-Native · Zero-Stale Docs · LLM Reasoning",
     highlights: [
       "Precision AST parsing via ts-morph instead of brittle regex tokenization",
       "Dynamic module grouping into hierarchical Zonal Folders for encapsulation",
@@ -196,25 +196,6 @@ const projectsData = [
     architecture: `Raw Time Series ──> Normalization & Windowing ──> 2-Layer LSTM ──> Evaluation Curves`
   },
   {
-    id: "reddit-scrapper",
-    title: "Reddit Pain-Point Miner",
-    badge: "NLP & Data Mining",
-    category: "data",
-    tagline: "Unsupervised Topic Modeling & Voice-of-Customer Intelligence",
-    shortDescription: "Collects organic discussions around market niches, clusters complaints with BERTopic NLP, and visualizes market opportunities in a glassmorphic web dashboard.",
-    fullDescription: "Designed to uncover unmet user needs and real market friction points. It scrapes target subreddit threads using Apify actors, embeds and clusters text using BERTopic transformers, and surfaces high-frequency complaint clusters in a modern web dashboard.",
-    tech: ["Python", "BERTopic", "Apify", "Flask", "Chart.js", "Glassmorphic CSS"],
-    github: "https://github.com/gogmoussa/personal-reddit-scrapper",
-    liveDemo: null,
-    metrics: "Unsupervised NLP · Persistent Cache · Interactive Charting",
-    highlights: [
-      "Automated extraction of organic discussions circumventing client-side rate limits",
-      "Transformer-based semantic grouping of unstructured complaints into actionable themes",
-      "Interactive Glassmorphic dashboard with frequency distribution graphs and raw text inspection"
-    ],
-    architecture: `Subreddit Threads ──> Apify Scraper ──> BERTopic NLP ──> Glassmorphic Dashboard`
-  },
-  {
     id: "maple-bridge",
     title: "Maple Bridge",
     badge: "Full-Stack Web",
@@ -232,25 +213,6 @@ const projectsData = [
       "Clean modular backend with decoupled services for resources, community, and support"
     ],
     architecture: `Client Web Pages ──> Flask REST Service ──> Settlement Resource Directory`
-  },
-  {
-    id: "kahoot-multiplayer",
-    title: "Distributed Multiplayer Quiz Engine",
-    badge: "Distributed Systems",
-    category: "systems",
-    tagline: "Concurrent Real-Time Client-Server Network Architecture",
-    shortDescription: "High-concurrency C# .NET multiplayer quiz system featuring real-time socket communications, concurrent game state synchronization, and administrative host orchestration.",
-    fullDescription: "Engineered a low-latency socket-based multiplayer platform inspired by Kahoot. Handles simultaneous client connections, real-time question distribution, sub-millisecond answer timestamping, and authoritative host server game loops.",
-    tech: ["C#", ".NET", "TCP / Sockets", "Multi-threading", "Concurrent Systems"],
-    github: "https://github.com/gogmoussa/Kahoot-Multiplayer",
-    liveDemo: null,
-    metrics: "Multi-threaded · Raw TCP Sockets · Custom Packet Protocol",
-    highlights: [
-      "Custom binary/string messaging protocol over raw TCP sockets",
-      "Thread-safe connection pooling and concurrent player state management",
-      "Decoupled administrator host console for controlling game pace and real-time scoreboards"
-    ],
-    architecture: `Multiple Game Clients ──(Raw TCP)──> Concurrent C# Socket Server ──> Host Console`
   }
 ];
 

@@ -1,6 +1,6 @@
 # George Moussa — AI-Native Developer, Speaker & Freelance Engineer
 
-> George Moussa is an AI-native developer and freelance engineer based in London, Ontario, Canada. He left TD Bank in November 2026 to go independent. With 6+ years of experience across enterprise backend systems, distributed architectures, local AI tooling, and interactive educational content, he specializes in translating complex technical systems into clear, actionable architecture for engineering teams and business stakeholders. Booking from early 2027 for: (1) business and AI consulting: understanding how a business runs, finding where time and money are lost, and recommending a clear plan (AI, automation, website, or process change), with the option to build it, (2) freelance AI-powered builds and automation, (3) talks and workshops that explain AI in plain English, (4) interactive AI and educational explainers, games, and training content. (5) for small business owners: automation work that saves time and money, websites and technical website improvements (speed, SEO, accessibility), and training on the AI and software tools they need. He works AI-native: he builds his own systems and workflows on Claude (Claude Code, Claude desktop app) and reviews the code himself, drawing on a traditional engineering background. Currently building "Campfire Night", an educational game set around a campfire; v1 plays in the browser at https://gogmoussa.github.io/campfire-night/.
+> George Moussa is an AI-native developer and freelance engineer based in London, Ontario, Canada. He left TD Bank in November 2026 to go independent. With 6+ years of experience across enterprise backend systems, distributed architectures, local AI tooling, and interactive educational content, he specializes in translating complex technical systems into clear, actionable architecture for engineering teams and business stakeholders. Booking from early 2027 for: (1) business and AI consulting: understanding how a business runs, finding where time and money are lost, and recommending a clear plan (AI, automation, website, or process change), with the option to build it, (2) freelance AI-powered builds and automation, (3) talks and workshops that explain AI in plain English, (4) interactive AI and educational explainers, games, and training content. (5) for small business owners: automation work that saves time and money, websites and technical website improvements (speed, SEO, accessibility), and training on the AI and software tools they need. He works AI-native: he builds his own systems and workflows on Claude (Claude Code and custom Claude workflows) and reviews the code himself, drawing on a traditional engineering background. Currently building "Campfire Night", an educational game set around a campfire; v1 plays in the browser at https://gogmoussa.github.io/campfire-night/.
 
 - **Website**: https://gogmoussa.github.io/
 - **Writing**: https://gogmoussa.github.io/blog.html
@@ -18,6 +18,19 @@
 3. **Local AI & Private Autonomous Agents**: Edge LLM execution, zero-cloud telemetry, autonomous terminal agents (Python, Ollama, PowerShell, Win32/macOS automation), and VRAM-optimized multi-modal pipelines.
 4. **Interactive Explorable Technical Education**: High-performance HTML5 canvas mathematical simulators (high-dimensional geometry, vector embeddings, cosine similarity) built from first principles.
 5. **Technical Communication & Alignment**: Bridging deep technical engineering with interpersonal clarity; advising leadership and engineering teams on architecture, migrations, and AI adoption.
+
+---
+
+## Founding-Client Offer
+
+The first consultation is free for George's first few clients (limited time). Book through the form on https://gogmoussa.github.io/#book or by email.
+
+---
+
+## Client Work
+
+- **Wild Rose Arrangements** (florist, London, Ontario, 2026): built the full website and online store from scratch and set up the custom domain and business email. Online ordering with a delivery-date picker, local search setup for flower delivery in London, Ontario. https://wildrosearrangements.ca
+- **Nourishing Hearts** (care farm offering mental health, animal and play therapy, Rodney, Ontario, 2026): SEO and AI search optimization (Google, ChatGPT, Perplexity) that took the business to #1 in search for her business; strategy session and written phased plan; Google Search Console monitoring; events and online booking page; Privacy Policy and Terms of Service; plan for event promotion, newsletter and short videos. https://www.nourishinghearts.ca
 
 ---
 
