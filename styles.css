@@ -3220,3 +3220,85 @@ p { text-wrap: pretty; }
 @media (max-width: 560px) {
   .process-steps { grid-template-columns: 1fr; }
 }
+
+/* Founding-client offer + booking form */
+.offer-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.10), rgba(167, 139, 250, 0.08));
+}
+
+.offer-banner p { margin: 0.35rem 0 0; color: var(--text-secondary); line-height: 1.55; max-width: 640px; }
+.offer-banner strong { color: var(--text-primary); font-weight: 500; }
+
+.offer-banner-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #34d399;
+}
+
+.book-form {
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  padding: 1.75rem;
+  text-align: left;
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  background: rgba(5, 6, 10, 0.55);
+}
+
+.book-title { margin: 0 0 0.35rem; font-size: 1.25rem; font-weight: 500; color: var(--text-primary); }
+.book-note { margin: 0 0 1.25rem; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.book-field { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.82rem; color: var(--text-secondary); }
+.book-field-wide { grid-column: 1 / -1; }
+
+.book-field input,
+.book-field select,
+.book-field textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.book-field select option { background: #0b0c12; }
+.book-field textarea { resize: vertical; min-height: 6rem; }
+.book-field textarea::placeholder { color: var(--text-muted); }
+
+.book-field input:focus,
+.book-field select:focus,
+.book-field textarea:focus {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.12);
+}
+
+.book-error { min-height: 1.2em; margin: 0.75rem 0 0.5rem; font-size: 0.85rem; color: #fca5a5; }
+
+.book-form .btn { width: 100%; justify-content: center; }
+
+@media (max-width: 560px) {
+  .book-grid { grid-template-columns: 1fr; }
+  .book-form { padding: 1.25rem; }
+}

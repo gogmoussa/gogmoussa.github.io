@@ -454,6 +454,36 @@ function initMobileNav() {
 function initContactActions() {
   const toast = document.getElementById('toast');
 
+  const bookForm = document.getElementById('book');
+  if (bookForm) {
+    bookForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = bookForm.elements;
+      const err = document.getElementById('book-error');
+      const missing = ['name', 'email', 'need'].filter(n => !f[n].value.trim());
+      if (missing.length) {
+        err.textContent = 'Please add your name, email and what you need help with.';
+        f[missing[0]].focus();
+        return;
+      }
+      err.textContent = '';
+      const body = [
+        'Hi George,', '',
+        "I'd like to book a free consultation.", '',
+        'Name: ' + f.name.value.trim(),
+        'Email: ' + f.email.value.trim(),
+        'Business: ' + (f.business.value.trim() || '-'),
+        'Preferred start: ' + f.start.value, '',
+        'What I need help with:',
+        f.need.value.trim()
+      ].join('\n');
+      const subject = 'Free consultation request' + (f.business.value.trim() ? ' - ' + f.business.value.trim() : '');
+      window.location.href = 'mailto:georgemoussa19197@gmail.com?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      showToast('Opening your email app…');
+    });
+  }
+
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();

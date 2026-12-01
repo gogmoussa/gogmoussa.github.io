@@ -21,6 +21,12 @@
 
 ---
 
+## Founding-Client Offer
+
+The first consultation is free for George's first few clients (limited time). Book through the form on https://gogmoussa.github.io/#book or by email.
+
+---
+
 ## Client Work
 
 - **Wild Rose Arrangements** (florist, London, Ontario, 2026): built the full website and online store from scratch and set up the custom domain and business email. Online ordering with a delivery-date picker, local search setup for flower delivery in London, Ontario. https://wildrosearrangements.ca
