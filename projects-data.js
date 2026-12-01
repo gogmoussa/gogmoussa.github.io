@@ -196,25 +196,6 @@ const projectsData = [
     architecture: `Raw Time Series ──> Normalization & Windowing ──> 2-Layer LSTM ──> Evaluation Curves`
   },
   {
-    id: "reddit-pain-point-miner",
-    title: "Reddit Pain-Point Miner",
-    badge: "NLP & Data Mining",
-    category: "data",
-    tagline: "Unsupervised Topic Modeling & Voice-of-Customer Intelligence",
-    shortDescription: "Collects organic discussions around market niches, clusters complaints with BERTopic NLP, and visualizes market opportunities in a glassmorphic web dashboard.",
-    fullDescription: "Designed to uncover unmet user needs and real market friction points. It scrapes target subreddit threads using Apify actors, embeds and clusters text using BERTopic transformers, and surfaces high-frequency complaint clusters in a modern web dashboard.",
-    tech: ["Python", "BERTopic", "Apify", "Flask", "Chart.js", "Glassmorphic CSS"],
-    github: "https://github.com/gogmoussa/personal-reddit-scrapper",
-    liveDemo: null,
-    metrics: "Unsupervised NLP · Persistent Cache · Interactive Charting",
-    highlights: [
-      "Automated collection of public discussions from chosen subreddits",
-      "Transformer-based semantic grouping of unstructured complaints into actionable themes",
-      "Interactive Glassmorphic dashboard with frequency distribution graphs and raw text inspection"
-    ],
-    architecture: `Subreddit Threads ──> Apify Scraper ──> BERTopic NLP ──> Glassmorphic Dashboard`
-  },
-  {
     id: "maple-bridge",
     title: "Maple Bridge",
     badge: "Full-Stack Web",
@@ -232,25 +213,6 @@ const projectsData = [
       "Clean modular backend with decoupled services for resources, community, and support"
     ],
     architecture: `Client Web Pages ──> Flask REST Service ──> Settlement Resource Directory`
-  },
-  {
-    id: "multiplayer-quiz-engine",
-    title: "Distributed Multiplayer Quiz Engine",
-    badge: "Distributed Systems",
-    category: "systems",
-    tagline: "Concurrent Real-Time Client-Server Network Architecture",
-    shortDescription: "High-concurrency C# .NET multiplayer quiz system featuring real-time socket communications, concurrent game state synchronization, and administrative host orchestration.",
-    fullDescription: "Engineered a low-latency, socket-based multiplayer quiz platform for live classroom-style games. Handles simultaneous client connections, real-time question distribution, sub-millisecond answer timestamping, and authoritative host server game loops.",
-    tech: ["C#", ".NET", "TCP / Sockets", "Multi-threading", "Concurrent Systems"],
-    github: "https://github.com/gogmoussa/Kahoot-Multiplayer",
-    liveDemo: null,
-    metrics: "Multi-threaded · Raw TCP Sockets · Custom Packet Protocol",
-    highlights: [
-      "Custom binary/string messaging protocol over raw TCP sockets",
-      "Thread-safe connection pooling and concurrent player state management",
-      "Decoupled administrator host console for controlling game pace and real-time scoreboards"
-    ],
-    architecture: `Multiple Game Clients ──(Raw TCP)──> Concurrent C# Socket Server ──> Host Console`
   }
 ];
 
