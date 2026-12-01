@@ -73,7 +73,7 @@ const projectsData = [
     tech: ["TypeScript", "ts-morph (AST)", "LLMs", "Node.js", "Data Flow Viz"],
     github: "https://github.com/gogmoussa/documind",
     liveDemo: null,
-    metrics: "2 GitHub Stars · AST-Native · Zero-Stale Docs",
+    metrics: "AST-Native · Zero-Stale Docs · LLM Reasoning",
     highlights: [
       "Precision AST parsing via ts-morph instead of brittle regex tokenization",
       "Dynamic module grouping into hierarchical Zonal Folders for encapsulation",
@@ -196,7 +196,7 @@ const projectsData = [
     architecture: `Raw Time Series ──> Normalization & Windowing ──> 2-Layer LSTM ──> Evaluation Curves`
   },
   {
-    id: "reddit-scrapper",
+    id: "reddit-pain-point-miner",
     title: "Reddit Pain-Point Miner",
     badge: "NLP & Data Mining",
     category: "data",
@@ -208,7 +208,7 @@ const projectsData = [
     liveDemo: null,
     metrics: "Unsupervised NLP · Persistent Cache · Interactive Charting",
     highlights: [
-      "Automated extraction of organic discussions circumventing client-side rate limits",
+      "Automated collection of public discussions from chosen subreddits",
       "Transformer-based semantic grouping of unstructured complaints into actionable themes",
       "Interactive Glassmorphic dashboard with frequency distribution graphs and raw text inspection"
     ],
@@ -234,13 +234,13 @@ const projectsData = [
     architecture: `Client Web Pages ──> Flask REST Service ──> Settlement Resource Directory`
   },
   {
-    id: "kahoot-multiplayer",
+    id: "multiplayer-quiz-engine",
     title: "Distributed Multiplayer Quiz Engine",
     badge: "Distributed Systems",
     category: "systems",
     tagline: "Concurrent Real-Time Client-Server Network Architecture",
     shortDescription: "High-concurrency C# .NET multiplayer quiz system featuring real-time socket communications, concurrent game state synchronization, and administrative host orchestration.",
-    fullDescription: "Engineered a low-latency socket-based multiplayer platform inspired by Kahoot. Handles simultaneous client connections, real-time question distribution, sub-millisecond answer timestamping, and authoritative host server game loops.",
+    fullDescription: "Engineered a low-latency, socket-based multiplayer quiz platform for live classroom-style games. Handles simultaneous client connections, real-time question distribution, sub-millisecond answer timestamping, and authoritative host server game loops.",
     tech: ["C#", ".NET", "TCP / Sockets", "Multi-threading", "Concurrent Systems"],
     github: "https://github.com/gogmoussa/Kahoot-Multiplayer",
     liveDemo: null,
