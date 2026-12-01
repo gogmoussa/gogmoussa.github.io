@@ -30,7 +30,7 @@ The first consultation is free for George's first few clients (limited time). Bo
 ## Client Work
 
 - **Wild Rose Arrangements** (florist, London, Ontario, 2026): built the full website and online store from scratch and set up the custom domain and business email. Online ordering with a delivery-date picker, local search setup for flower delivery in London, Ontario. https://wildrosearrangements.ca
-- **Nourishing Hearts** (care farm offering mental health, animal and play therapy, Rodney, Ontario, 2026): strategy session and written phased plan; search and AI search improvements with Google Search Console monitoring; events and online booking page; Privacy Policy and Terms of Service; plan for event promotion, newsletter and short videos. https://www.nourishinghearts.ca
+- **Nourishing Hearts** (care farm offering mental health, animal and play therapy, Rodney, Ontario, 2026): SEO and AI search optimization (Google, ChatGPT, Perplexity) that took the business to #1 in search for her business; strategy session and written phased plan; Google Search Console monitoring; events and online booking page; Privacy Policy and Terms of Service; plan for event promotion, newsletter and short videos. https://www.nourishinghearts.ca
 
 ---
 

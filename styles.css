@@ -3302,3 +3302,5 @@ p { text-wrap: pretty; }
   .book-grid { grid-template-columns: 1fr; }
   .book-form { padding: 1.25rem; }
 }
+
+.client-result { color: var(--pc, var(--text-primary)); font-weight: 500; }
