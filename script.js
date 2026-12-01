@@ -254,6 +254,10 @@ function initFilters() {
       );
     }
 
+    const grid = document.getElementById('projects-grid');
+    if (grid) grid.classList.remove('is-collapsed');
+    const moreBtn = document.querySelector('[data-expand="projects-grid"]');
+    if (moreBtn) moreBtn.parentElement.remove();
     renderProjectGrid(filtered);
   }
 
@@ -828,3 +832,15 @@ function initEmbedViz() {
   }
   g.innerHTML = html;
 }
+
+
+/* ==========================================================================
+   Show more (projects grid, toolkit)
+   ========================================================================== */
+document.querySelectorAll('[data-expand]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.expand);
+    if (target) target.classList.remove('is-collapsed');
+    btn.parentElement.remove();
+  });
+});

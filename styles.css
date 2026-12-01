@@ -3309,3 +3309,55 @@ p { text-wrap: pretty; }
 .book-error a { color: var(--text-primary); text-decoration: underline; }
 .book-form .btn:disabled { opacity: 0.7; cursor: wait; }
 .book-done { text-align: center; padding: 1rem 0; }
+
+/* ==========================================================================
+   Landing page round 2
+   ========================================================================== */
+.hero { padding-top: 4.5rem; }
+.hero-title { font-size: clamp(2.6rem, 6.2vw, 5.4rem); margin-bottom: 1.4rem; }
+.hero-status { margin-bottom: 1.5rem; }
+@media (max-height: 760px) and (min-width: 961px) {
+  .hero { padding-top: 3rem; min-height: auto; }
+  .hero-title { font-size: clamp(2.6rem, 5.4vw, 4.6rem); }
+}
+
+.nav-cta-short { display: none; }
+@media (max-width: 480px) {
+  .nav-cta-long { display: none; }
+  .nav-cta-short { display: inline; }
+}
+
+.mid-cta {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.mid-cta p { margin: 0; font-size: 1.05rem; color: var(--text-primary); }
+
+.more-details { margin-top: 1rem; }
+.more-details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+}
+.more-details > summary::-webkit-details-marker { display: none; }
+.more-details > summary::before { content: "+"; font-family: var(--font-mono); color: var(--text-muted); }
+.more-details[open] > summary::before { content: "−"; }
+.more-details > summary:hover { color: var(--text-primary); border-color: var(--border-strong); }
+.more-details-body { margin-top: 2rem; display: flex; flex-direction: column; gap: 2rem; }
+
+.projects-grid.is-collapsed > :nth-child(n+7) { display: none; }
+.skills-grid.is-collapsed > :nth-child(n+2) { display: none; }
+.show-more-row { display: flex; justify-content: center; margin-top: 1.5rem; }
