@@ -523,7 +523,7 @@ function initContactActions() {
         bookForm.innerHTML = `
           <div class="book-done" role="status">
             <h3 class="book-title">Thanks, ${payload.name.split(' ')[0].replace(/[<>&"]/g, '')}. Your request is in.</h3>
-            <p class="book-note">I've got your details and I'll reply to ${payload.email.replace(/[<>&"]/g, '')} when I'm back in early 2027. You're in line for a free consultation.</p>
+            <p class="book-note">I read every request myself, and I'll be in touch at ${payload.email.replace(/[<>&"]/g, '')} to set up your free consultation. Looking forward to it.</p>
           </div>`;
       } catch (ex) {
         btn.disabled = false;
