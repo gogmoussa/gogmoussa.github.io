@@ -8,7 +8,7 @@ Live at **https://gogmoussa.github.io/**
 
 Hand-written HTML, CSS and plain JavaScript. There is no framework, bundler or build step. GitHub Pages serves the `main` branch as is, and `.nojekyll` stops it from running Jekyll. Every push to `main` goes live within a minute or two.
 
-Page views are counted with [GoatCounter](https://gogmoussa.goatcounter.com/).
+Page views are counted with [GoatCounter](https://gogmoussa.goatcounter.com/). Campfire Night adds its own lines there: `/campfire-night/` (visits), `campfire-night/started`, `campfire-night/continued`, `campfire-night/played-N-min` (1 to 60 minutes of play) and `campfire-night/reached-dawn` (source: `js/camp/96_play_stats.js` in the lab repo).
 
 ## Files
 
