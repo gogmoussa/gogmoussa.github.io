@@ -3414,3 +3414,16 @@ p { text-wrap: pretty; }
 .client-quote cite { display: flex; flex-direction: column; font-style: normal; line-height: 1.3; }
 .client-quote-name { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
 .client-quote-biz { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); }
+.client-quote-avatar.has-logo {
+  width: 3rem;
+  height: 3rem;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc) 60%, transparent);
+}
+.client-quote-avatar.has-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
