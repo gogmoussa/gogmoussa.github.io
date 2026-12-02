@@ -3361,3 +3361,69 @@ p { text-wrap: pretty; }
 .projects-grid.is-collapsed > :nth-child(n+7) { display: none; }
 .skills-grid.is-collapsed > :nth-child(n+2) { display: none; }
 .show-more-row { display: flex; justify-content: center; margin-top: 1.5rem; }
+
+/* Client quotes */
+.client-card .offer-list { margin-top: 0.25rem; }
+.client-card .client-link { margin-bottom: 0.5rem; }
+.client-quote {
+  position: relative;
+  margin: auto 0 0;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--pc) 35%, transparent);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--pc) 16%, transparent), transparent 60%),
+    rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+}
+.client-quote[hidden] { display: none; }
+.client-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.9rem;
+  right: 1rem;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--pc);
+  opacity: 0.25;
+  pointer-events: none;
+}
+.client-quote p {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+.client-quote p strong { font-weight: 400; }
+.client-quote-by { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.1rem; }
+.client-quote-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0b0c12;
+  background: var(--pc);
+  flex-shrink: 0;
+}
+.client-quote cite { display: flex; flex-direction: column; font-style: normal; line-height: 1.3; }
+.client-quote-name { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
+.client-quote-biz { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); }
+.client-quote-avatar.has-logo {
+  width: 3rem;
+  height: 3rem;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc) 60%, transparent);
+}
+.client-quote-avatar.has-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

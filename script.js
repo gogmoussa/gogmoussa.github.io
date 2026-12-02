@@ -41,19 +41,19 @@ const FLAGSHIP_PIPELINES = {
   'enterprise-cicd-modernization': {
     color: '52, 211, 153',
     steps: [
-      ['Service containerization', 'Spring Boot & Docker'],
-      ['Enterprise CI/CD', 'Automated security & tests'],
-      ['Stakeholder alignment', 'Business & engineering partners'],
-      ['Zero-downtime release', 'Blue/green deployment & runbooks']
+      ['Found the bottleneck', 'Releases were slow, manual and risky'],
+      ['Automated the releases', 'Checks and tests run on every update'],
+      ['Got everyone aligned', 'Business and engineering on one plan'],
+      ['Shipped without downtime', 'With runbooks the team can follow']
     ]
   },
   'deterministic-data-automation': {
     color: '56, 189, 248',
     steps: [
-      ['Raw XML payload ingestion', 'High-variance banking data'],
-      ['Schema parsing & validation', 'Strict XSD structural checks'],
-      ['Python sanitation engine', 'Deterministic transformation'],
-      ['Error-free entry in seconds', 'Was a 60-minute manual job']
+      ['Watched the manual job', 'An hour of copying data from files'],
+      ['Wrote down the rules', 'What a correct entry looks like'],
+      ['Built a small Python tool', 'Checks and enters the data itself'],
+      ['Done in seconds', 'No more copy-paste mistakes']
     ]
   }
 };
@@ -99,9 +99,6 @@ function renderFlagships() {
             ${p.highlights.map(h => `<li>${ICONS.check}<span>${h}</span></li>`).join('')}
           </ul>
 
-          <div class="tech-tag-group">
-            ${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
-          </div>
         </div>
 
         <div class="card-actions">
@@ -113,7 +110,7 @@ function renderFlagships() {
               ${ICONS.github}<span>Repository</span>
             </a>
           ` : `
-            <a href="#contact" class="btn btn-secondary btn-sm">
+            <a href="#book" class="btn btn-secondary btn-sm">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
               <span>Ask about this</span>
             </a>
