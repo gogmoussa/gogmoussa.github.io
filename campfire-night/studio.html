@@ -71,12 +71,13 @@
     }
     #three-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
     #three-canvas, #overlay-canvas { transition: opacity 0.45s ease; }
-    #camp-loading { display: none; }
-    body.camp #camp-loading { display: flex; position: fixed; inset: 0; z-index: 99998; align-items: center; justify-content: center; flex-direction: column; gap: 14px;
-      background: #0b1020; color: #e8e2d4; font: 500 22px/1.3 system-ui, sans-serif; letter-spacing: .02em; transition: opacity .6s ease; }
-    body.camp #camp-loading small { font-size: 14px; font-weight: 400; color: #a99c88; }
-    body.camp #camp-loading i { width: 10px; height: 10px; border-radius: 50%; background: #f0b45a; box-shadow: 0 0 18px 6px rgba(240,140,60,.55); animation: campEmber 1.4s ease-in-out infinite; }
-    @keyframes campEmber { 50% { opacity: .35; transform: scale(.75); } }
+    /* Campfire Night's loading cover (Dec 8 2026): a dark backdrop UNDER the start card (#camp-ui is z 50). The card is up
+       from the first paint with its button unlit ("Lighting the fire…"); js/camp/00_core.js dropCover lights the button,
+       opens the rest of the card and fades this cover to show the evening scene behind it. */
+    #camp-loading, #camp-ui { display: none; }
+    body.camp #camp-ui { display: block; }
+    body.camp #camp-loading { display: block; position: fixed; inset: 0; z-index: 49; transition: opacity 1.3s ease;
+      background: radial-gradient(ellipse at 50% 62%, rgba(120,52,18,.32), rgba(11,16,32,0) 55%), #0b1020; }
     body.camp #camp-loading.out { opacity: 0; pointer-events: none; }
     body.booting #three-canvas, body.booting #overlay-canvas { opacity: 0; } /* the scene fades in once the camera and mode are set (16) */
     #three-canvas:active { cursor: grabbing; }
@@ -488,6 +489,113 @@
       body:not(.left-collapsed)  #panel-right { display: none; }
     }
   </style>
+  <!-- Campfire Night's page CSS (moved here from js/camp/00_core.js Dec 8 2026 so the start card shows from the first paint).
+       Everything is under body.camp or #camp-ui, so the studio is untouched. -->
+  <style id="camp-css">
+    body.camp > *:not(#workspace):not(#camp-ui):not(#camp-loading):not(script):not(style) { display: none !important; }
+    body.camp #workspace > *:not(#stage-wrap), body.camp #stage-wrap > *:not(#frame-container),
+    body.camp #frame-container > *:not(#three-canvas) { display: none !important; }
+    #camp-ui { position: fixed; inset: 0; pointer-events: none; z-index: 50; color: #f3e7d3;
+      font: 15px/1.45 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif; }
+    #camp-ui .cu-panel { background: rgba(8,10,18,.6); border-radius: 12px; backdrop-filter: blur(4px); }
+    #cu-stats { position: absolute; top: calc(16px + env(safe-area-inset-top)); left: calc(16px + env(safe-area-inset-left)); padding: 10px 14px; display: grid; gap: 6px; min-width: 180px; }
+    #cu-clock { font-size: 22px; font-weight: 600; letter-spacing: .5px; }
+    #camp-ui .row { display: flex; justify-content: space-between; gap: 12px; color: #a99c88; font-size: 13px; }
+    #camp-ui .row b { color: #f3e7d3; font-weight: 600; }
+    #cu-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+    #cu-fuel { height: 100%; width: 40%; background: linear-gradient(90deg,#b4380e,#ff8a2a,#ffd27a); transition: width .3s; }
+    #cu-cross { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(255,240,220,.55); }
+    /* C2b. ACTION TEXT (Nov 28 2026, George: "improve how the text on screen appears"). The prompt's keys are key caps, a new
+       prompt settles in with a small nudge, and on a narrow screen it wraps instead of cutting off. Toasts are a soft pill that
+       rises in and drifts out, stay up for as long as they take to read, and wait their turn instead of wiping each other. */
+    #cu-prompt { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); padding: 7px 16px; border-radius: 20px;
+      opacity: 0; transition: opacity .2s; white-space: nowrap; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; overflow: hidden; text-overflow: ellipsis;
+      line-height: 1.6; text-align: center; }
+    #cu-prompt.on { opacity: 1; }
+    #cu-prompt.nudge { animation: cu-nudge .3s cubic-bezier(.2,.9,.3,1.25); }
+    @keyframes cu-nudge { 0% { transform: translateX(-50%) translateY(4px) scale(.95); } 100% { transform: translateX(-50%); } }
+    #cu-prompt b { display: inline-block; min-width: 1.15em; padding: 0 .4em; margin: 0 .12em; border-radius: 6px; line-height: 1.45;
+      font-weight: 700; font-size: .92em; color: #fff3df; text-align: center; background: rgba(243,231,211,.13);
+      box-shadow: inset 0 0 0 1px rgba(243,231,211,.34), 0 1px 0 rgba(0,0,0,.45); }
+    #cu-prompt .cu-seg { display: inline-block; white-space: nowrap; } /* when it wraps, it wraps between the parts, never inside one */
+    #cu-prompt em { font-style: normal; font-weight: 600; color: #f3e7d3; transition: color .4s; font-variant-numeric: tabular-nums; }   /* a changing number does not shift the line */
+    #cu-prompt em.gold { color: #ffd27a; text-shadow: 0 0 10px rgba(255,160,50,.65); }
+    #cu-toast { position: absolute; left: 50%; top: 22%; width: max-content; max-width: min(540px, calc(100vw - 32px)); box-sizing: border-box;
+      padding: 6px 16px 7px; border-radius: 14px; background: rgba(8,10,18,.36); text-align: center; text-wrap: balance;
+      font-size: 17px; line-height: 1.4; text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 2px 12px rgba(0,0,0,.7);
+      opacity: 0; transform: translate(-50%, 10px); transition: opacity .35s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
+    #cu-toast.on { opacity: 1; transform: translate(-50%, 0); }
+    #cu-toast.out { opacity: 0; transform: translate(-50%, -8px); transition-duration: .28s, .4s; }
+    #cu-keys { position: absolute; right: 16px; bottom: 16px; color: #a99c88; font-size: 12px; text-align: right; padding: 8px 12px; }
+    #camp-ui .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; pointer-events: auto; overflow-y: auto; align-items: safe center;
+      background: radial-gradient(ellipse at 50% 60%, rgba(40,20,8,.35), rgba(3,5,14,.82)); }
+    #camp-ui .overlay.hidden { display: none; }
+    #camp-ui .card { max-width: 460px; text-align: center; }
+    #camp-ui h1 { font-size: 34px; margin: 0 0 8px; font-weight: 700; letter-spacing: .5px; }
+    #camp-ui .card p { color: #a99c88; margin: 8px 0; }
+    #camp-ui .card p.fine { font-size: 11px; color: #6f6656; margin-top: 18px; }
+    #camp-ui ul { text-align: left; color: #a99c88; padding-left: 20px; margin: 14px auto; max-width: 360px; }
+    #camp-ui li b { color: #f3e7d3; }
+    #camp-ui button { margin-top: 14px; font: inherit; font-weight: 600; color: #1a0d04; background: #ff8a2a; border: 0;
+      border-radius: 24px; padding: 11px 26px; cursor: pointer; }
+    #camp-ui button:hover { filter: brightness(1.1); }
+    #camp-ui button.alt { background: transparent; color: #ffb36b; box-shadow: inset 0 0 0 1.5px #ff8a2a; margin-left: 8px; }
+    #camp-ui .moments { color: #d9c9b0; font-size: 14px; line-height: 1.7; margin-top: 14px; }
+    #cu-fade { position: fixed; inset: 0; background: #020308; opacity: 0; transition: opacity 2s; pointer-events: none; }
+    #cu-fade.on { opacity: 1; }
+    #camp-ui:has(#cu-start:not(.hidden)) #cu-stats, #camp-ui:has(#cu-dawn:not(.hidden)) #cu-stats { opacity: 0; } /* cards stand alone (on a phone they cover the stats) */
+    #camp-ui:has(.overlay:not(.hidden)) :is(#cu-prompt, #cu-toast, #cu-pops) { visibility: hidden; }   /* nor does the last prompt show through a card */
+    /* the start card (Nov 28 2026, George: "make that start text more high impact"): a small kicker, the title, a two-beat hook,
+       short lines that each lead with the verb, then the button; it settles in line by line */
+    #cu-start .kick { font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; color: #ffb35c; margin: 0 0 6px; }
+    #cu-start h1 { font-size: 40px; line-height: 1.05; text-shadow: 0 0 28px rgba(255,140,50,.35); }
+    #cu-start .hook { font-size: 19px; line-height: 1.4; color: #d9c9b0; margin: 10px 0 4px; text-wrap: balance; }
+    #cu-start .hook b { color: #ffd9a8; font-weight: 700; }
+    #cu-start ul { margin: 16px auto 12px; } #cu-start li { margin: 5px 0; } #cu-start li::marker { color: #ff8a2a; }
+    #cu-start .note { font-size: 13px; color: #8d826f; }
+    .touch-only, body.camp-touch .keys-only { display: none; } body.camp-touch .touch-only { display: inline; }   /* a start-card line in two wordings (Dec 3 2026) */
+    /* Dec 1 2026 first-minutes pass: one first step on the card; the rest folds away (the prompts teach it in the world) */
+    #cu-start { background: radial-gradient(ellipse at 50% 50%, rgba(4,6,14,.8), rgba(3,5,14,.9)); }
+    #cu-start p.first { font-size: 17px; color: #f3e7d3; margin: 16px 0 6px; text-wrap: balance; } #cu-start p.first b { color: #ffb35c; }
+    #cu-more { margin: 8px auto 4px; color: #a99c88; font-size: 14px; }
+    #cu-more summary { cursor: pointer; color: #d9c9b0; list-style: none; display: inline-block; padding: 4px 10px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(243,231,211,.22); }
+    #cu-more summary::-webkit-details-marker { display: none; } #cu-more summary::after { content: ' ▾'; color: #ff8a2a; } #cu-more[open] summary::after { content: ' ▴'; }
+    #camp-ui:has(#cu-start:not(.hidden)) #cu-keys { display: none; }   /* the card has its one line of keys */
+    #cu-start:not(.hidden) .card > * { animation: cu-rise .8s cubic-bezier(.2,.8,.2,1) both; }
+    #cu-start .card > :nth-child(2) { animation-delay: .1s; } #cu-start .card > :nth-child(3) { animation-delay: .25s; }
+    #cu-start .card > :nth-child(4) { animation-delay: .45s; } #cu-start .card > :nth-child(n+5) { animation-delay: .6s; }
+    @media (max-width: 600px), (max-height: 520px) { #cu-start h1 { font-size: 32px; } #cu-start .hook { font-size: 17px; } #cu-start ul { font-size: 14px; } }
+    /* Dec 3 2026 (phone review): a phone on its side is about 390 px tall and the card was 448, so the feedback link sat
+       below the fold. Short screens get a tighter card that fits. ("Light the fire" became "Start the night": the fire
+       is already burning behind the card.) */
+    @media (max-height: 430px) { #camp-ui .overlay { padding: 8px 16px; } #cu-start .card { max-width: 700px; } #cu-start .kick { margin: 0 0 2px; font-size: 11px; } #cu-start h1 { font-size: 28px; }
+      #cu-start .hook { font-size: 15px; margin: 4px 0 2px; } #cu-start .hook br { display: none; } #cu-start .hook b { margin-left: .3em; }
+      #cu-start p.first { font-size: 15px; margin: 8px 0 4px; } #cu-start .note { font-size: 12px; margin: 4px 0; } #cu-start p.fine { margin-top: 4px; } }
+    #cu-dawn:not(.hidden) { animation: cu-fadein 1.4s ease both; }
+    #cu-dawn h1 { color: #ffdcaa; text-shadow: 0 0 24px rgba(255,170,80,.35); }
+    #cu-dawn .card > *, #cu-moments > div { animation: cu-rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    #cu-dawn #cu-moments { animation: none; }
+    #cu-dawn h1 { animation-delay: .3s; } #cu-summary { animation-delay: .8s; }
+    @keyframes cu-fadein { from { opacity: 0; } }
+    @keyframes cu-rise { from { opacity: 0; transform: translateY(10px); } }
+    @media (max-width: 600px) { #cu-keys { display: none; } #cu-stats { min-width: 150px; } #cu-prompt { white-space: normal; } #cu-toast { font-size: 15.5px; } }
+    @media (prefers-reduced-motion: reduce) { #cu-start .card > *, #cu-prompt.nudge, #cu-dawn:not(.hidden), #cu-dawn .card > *, #cu-moments > div { animation: none; }
+      #cu-toast, #cu-toast.on, #cu-toast.out { transform: translate(-50%, 0); } }
+    /* the start card while the game loads: the lore, the goal and an unlit button; the rest opens once it is ready */
+    #cu-start.loading .card > :not(.kick):not(h1):not(.hook):not(.first):not(.witness):not(#cu-go):not(.fine) { display: none; }
+    /* the card ends its lore with one line from the Witness (the guide's voice; js/camp/34_voice styles its toasts the same) */
+    #cu-start p.witness { font-style: italic; color: #dff8f4; text-shadow: 0 0 12px rgba(80,210,200,.35); font-size: 15px; margin: 4px 0 10px; }
+    #camp-ui #cu-start .card { max-width: 520px; }
+    #cu-start { background: radial-gradient(ellipse at 50% 50%, rgba(4,6,14,.86), rgba(3,5,14,.93)); }
+    @media (max-height: 430px) { #camp-ui #cu-start .card { max-width: 700px; } #cu-start p.witness { font-size: 13px; margin: 2px 0 4px; } }
+    #camp-ui #cu-go:disabled { background: rgba(255,138,42,.12); color: #b9a183; box-shadow: inset 0 0 0 1.5px rgba(255,138,42,.3); cursor: default; }
+    #cu-go:disabled i { display: inline-block; width: 7px; height: 7px; margin-right: 9px; vertical-align: 1px; border-radius: 50%; background: #f0b45a;
+      box-shadow: 0 0 10px 3px rgba(240,140,60,.5); animation: campEmber 1.4s ease-in-out infinite; }
+    #cu-go.lit { animation: cu-lit 1.6s ease-out; }
+    @keyframes cu-lit { 0% { box-shadow: 0 0 0 0 rgba(255,150,60,.75); filter: brightness(1.35); } 100% { box-shadow: 0 0 0 18px rgba(255,150,60,0); filter: none; } }
+    @keyframes campEmber { 50% { opacity: .35; transform: scale(.75); } }
+    @media (prefers-reduced-motion: reduce) { #cu-go.lit, #cu-go:disabled i { animation: none; } }
+  </style>
 </head>
 <body class="booting">
   <script>
@@ -517,8 +625,22 @@
     })();
   </script>
 
-  <!-- Camp mode only: covers the studio while the game loads; js/camp/00_core.js fades it out once the game's own screen is up. -->
-  <div id="camp-loading"><i></i>Campfire Night<small>Lighting the fire…</small></div>
+  <!-- Camp mode only: the dark cover behind the start card while the game loads, and the card itself (its button lights once
+       the game is ready; js/camp/00_core.js dropCover). Hidden in the studio. -->
+  <div id="camp-loading"></div>
+  <div id="camp-ui">
+    <div id="cu-start" class="overlay loading"><div class="card">
+      <p class="kick">A clearing by the lake · 20:00</p>
+      <h1>Campfire Night</h1>
+      <p class="hook">You came out here to spend one night with the dark. The sun has just set behind the pines. An hour of dusk is left, then nine hours of night, and the cold that comes with it.</p>
+      <p class="first"><b>Before dark:</b> build a fire in the stone ring and get it lit. <b>Then:</b> keep it, and yourself, warm until dawn.</p>
+      <p class="witness">“I'll be here all night. You'll hear me before you see me.”</p>
+      <details id="cu-more"><summary>What else is there to do?</summary><ul id="cu-how"></ul></details>
+      <p class="note">WASD walks, the mouse looks, E does things. Nothing you write is kept. Sound on.</p>
+      <button id="cu-go" disabled><i></i>Lighting the fire…</button><button id="cu-resume" class="alt" hidden>Continue the night</button>
+      <p class="fine">© 2026 George Moussa. All rights reserved.</p>
+    </div></div>
+  </div>
 
   <button id="clean-exit-pill" onclick="toggleCleanMode()">Exit Clean Mode (H)</button>
 
@@ -852,12 +974,13 @@
   <script src="js/20g_sky_catalogue.js?v=stars1"></script>
   <script src="js/20h_real_stars.js?v=stars1"></script>
   <!-- Campfire Night (?camp): core + one file per pastime; see js/camp/README.md -->
-  <script src="js/camp/00_core.js?v=warm6"></script>
+  <script src="js/camp/00_core.js?v=eve1"></script>
   <script src="js/camp/03_touch.js?v=pass4"></script>
   <script src="js/camp/04_quality.js?v=first1"></script>
   <script src="js/camp/05_tent.js?v=pass5"></script>
   <script src="js/camp/06_sound_bank.js?v=sip1"></script>
-  <script src="js/camp/07_fire_lay.js?v=pit2"></script>
+  <script src="js/camp/07_fire_lay.js?v=eve1"></script>
+  <script src="js/camp/09_evening.js?v=eve1"></script>
   <script src="js/camp/08_feel.js?v=phone2"></script>
   <script src="js/camp/12_field_guide.js?v=words1"></script>
   <script src="js/camp/13_lessons_camp.js?v=pass5"></script>
@@ -868,13 +991,13 @@
   <script src="js/camp/22_dead_trees.js?v=real3"></script>
   <script src="js/camp/24_splitting.js?v=kstick2"></script>
   <script src="js/camp/26_woodpile.js?v=right2"></script>
-  <script src="js/camp/27_park_rules.js?v=pass5"></script>
+  <script src="js/camp/27_park_rules.js?v=eve1"></script>
   <script src="js/camp/28_fire_bed.js?v=pit1"></script>
-  <script src="js/camp/30_thoughts.js?v=pass3"></script>
+  <script src="js/camp/30_thoughts.js?v=eve1"></script>
   <script src="js/camp/35_witness.js?v=first1"></script>
   <script src="js/camp/40_marshmallow.js?v=first1"></script>
   <script src="js/camp/45_kettle.js?v=stump1"></script>
-  <script src="js/camp/47_put_out.js?v=nobucket1"></script>
+  <script src="js/camp/47_put_out.js?v=eve1"></script>
   <script src="js/camp/50_stones.js?v=skips2"></script>
   <script src="js/camp/54_fish_look.js?v=warm6"></script>
   <script src="js/camp/55_fishing.js?v=phone2"></script>
@@ -885,7 +1008,7 @@
   <script src="js/camp/72_shore_life.js?v=phone2"></script>
   <script src="js/camp/75_smoke.js?v=first1"></script>
   <script src="js/camp/80_night_air.js?v=phone2"></script>
-  <script src="js/camp/82_warmth.js?v=real4"></script>
+  <script src="js/camp/82_warmth.js?v=eve1"></script>
   <script src="js/camp/83_layers_sleep.js?v=audit1"></script>
   <!-- 84_food_store.js (food bag, bear box, raccoon): parked Dec 3 2026, a maybe for a future release (George) -->
   <script src="js/camp/85_wishes.js?v=pass5"></script>
