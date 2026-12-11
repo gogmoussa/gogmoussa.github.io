@@ -12,10 +12,8 @@
   <meta name="apple-mobile-web-app-title" content="Campfire Night" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E" />
   <title>Campfire Night</title>
-  <script src="lib/three.min.js"></script>
-  <script src="lib/GLTFLoader.js"></script>
-  <script src="lib/OrbitControls.js"></script>
-  <script src="models/sanctuary_models.js?v=lite1"></script>
+  <!-- The engine and model scripts (about 2 MB) load at the end of <body>, not here: scripts in <head> hold the first
+       paint until they arrive, which left the page blank for seconds on a slow phone (Dec 10 2026). -->
   <style>
     :root {
       --bg: #020409;
@@ -948,6 +946,10 @@
   </div>
 
   <!-- ==================== CINEMA PBR + MOCAP HUMANOID 3D ENGINE ==================== -->
+  <script src="lib/three.min.js"></script>
+  <script src="lib/GLTFLoader.js"></script>
+  <script src="lib/OrbitControls.js"></script>
+  <script src="models/sanctuary_models.js?v=lite1"></script>
   <script src="js/01_episodes.js?v=ep1hook1"></script>
   <script src="js/02_textures.js?v=reel2"></script>
   <script src="js/03_renderer_bloom.js?v=polish1"></script>
